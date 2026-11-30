@@ -1,0 +1,64 @@
+# Copyright 2026 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+name: Kine compaction fix image
+
+on:
+  pull_request:
+    types: [milestoned, opened, reopened, synchronize]
+    paths:
+      - docker/**
+      - scripts/prepare-k3s-compaction.py
+      - scripts/build-k3s-compaction-image.sh
+      - .github/workflows/kine-compaction-image.yaml
+  push:
+    branches: [main]
+    paths:
+      - docker/**
+      - scripts/prepare-k3s-compaction.py
+      - scripts/build-k3s-compaction-image.sh
+      - .github/workflows/kine-compaction-image.yaml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check patched K3s (${{ matrix.arch }})
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build image and run SQLite rollback/retry regression
+        run: bash scripts/build-k3s-compaction-image.sh build "${{ matrix.arch }}"
+      - name: Check the packaged K3s server version
+        run: |
+          docker run --rm ghcr.io/defenseunicorns/uds-k3d/k3s:v1.37.2-k3s1-kine1 --version | grep -F 'v1.37.2+k3s1'
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: publish-k3s-compaction-image
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish both architectures with the compaction backport
+        run: bash scripts/build-k3s-compaction-image.sh publish
