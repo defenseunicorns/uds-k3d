@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
 
 includes:
-  - actions: https://raw.githubusercontent.com/defenseunicorns/uds-common/refs/tags/v1.33.1/tasks/actions.yaml
-  - lint: https://raw.githubusercontent.com/defenseunicorns/uds-common/refs/tags/v1.33.1/tasks/lint.yaml
+  - actions: https://raw.githubusercontent.com/defenseunicorns/uds-common/refs/tags/v1.34.1/tasks/actions.yaml
+  - lint: https://raw.githubusercontent.com/defenseunicorns/uds-common/refs/tags/v1.34.1/tasks/lint.yaml
 
 variables:
   - name: VERSION
@@ -80,9 +80,9 @@ tasks:
       - description: Deploy UDS K3d package
         cmd: |
           uds zarf package deploy zarf-package-uds-k3d-"${ARCH}"-*.tar.zst \
-            --set K3D_IMAGE="${IMAGE_NAME}:${VERSION}" \
-            --set K3D_EXTRA_ARGS="${K3D_EXTRA_ARGS}" \
-            --set NGINX_EXTRA_PORTS="${NGINX_EXTRA_PORTS}" \
+            --set-variables K3D_IMAGE="${IMAGE_NAME}:${VERSION}" \
+            --set-variables K3D_EXTRA_ARGS="${K3D_EXTRA_ARGS}" \
+            --set-variables NGINX_EXTRA_PORTS="${NGINX_EXTRA_PORTS}" \
             --confirm
 
   - name: validate
@@ -188,7 +188,7 @@ tasks:
       - description: Deploy the airgap package
         cmd: |
           uds zarf package deploy zarf-package-uds-k3d-"${ARCH}"-*-airgap.tar.zst \
-            --set K3D_NETWORK="${K3D_NETWORK}" \
+            --set-variables K3D_NETWORK="${K3D_NETWORK}" \
             --confirm
 
   - name: clean-airgap-images
