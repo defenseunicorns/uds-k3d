@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.21.6](https://github.com/defenseunicorns/uds-k3d/compare/v0.21.5...v0.21.6) (2026-11-30)
+
+
+### Miscellaneous
+
+* **deps:** update dev-stack to v1.31.10 ([#428](https://github.com/defenseunicorns/uds-k3d/issues/428)) ([8af8ed7](https://github.com/defenseunicorns/uds-k3d/commit/8af8ed7dae5e3eed366b8d316c4f44c982c2cd57))
+* **deps:** update k3s to b7787f1 ([#424](https://github.com/defenseunicorns/uds-k3d/issues/424)) ([fd88bcd](https://github.com/defenseunicorns/uds-k3d/commit/fd88bcde7f03e733a585099d5017799ad283bf62))
+* **deps:** update k3s to f451ed0 ([#426](https://github.com/defenseunicorns/uds-k3d/issues/426)) ([fd187b3](https://github.com/defenseunicorns/uds-k3d/commit/fd187b38c8dbbe3f9db3cb7bdd1bddb92fabc22d))
+* **deps:** update support-deps ([#427](https://github.com/defenseunicorns/uds-k3d/issues/427)) ([ab9662a](https://github.com/defenseunicorns/uds-k3d/commit/ab9662a717a222a92575a268818d05530dc12bbd))
+
 ## [0.21.5](https://github.com/defenseunicorns/uds-k3d/compare/v0.21.4...v0.21.5) (2026-11-09)
 
 
