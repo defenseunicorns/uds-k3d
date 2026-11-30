@@ -80,9 +80,9 @@ tasks:
       - description: Deploy UDS K3d package
         cmd: |
           uds zarf package deploy zarf-package-uds-k3d-"${ARCH}"-*.tar.zst \
-            --set K3D_IMAGE="${IMAGE_NAME}:${VERSION}" \
-            --set K3D_EXTRA_ARGS="${K3D_EXTRA_ARGS}" \
-            --set NGINX_EXTRA_PORTS="${NGINX_EXTRA_PORTS}" \
+            --set-variables K3D_IMAGE="${IMAGE_NAME}:${VERSION}" \
+            --set-variables K3D_EXTRA_ARGS="${K3D_EXTRA_ARGS}" \
+            --set-variables NGINX_EXTRA_PORTS="${NGINX_EXTRA_PORTS}" \
             --confirm
 
   - name: validate
@@ -188,7 +188,7 @@ tasks:
       - description: Deploy the airgap package
         cmd: |
           uds zarf package deploy zarf-package-uds-k3d-"${ARCH}"-*-airgap.tar.zst \
-            --set K3D_NETWORK="${K3D_NETWORK}" \
+            --set-variables K3D_NETWORK="${K3D_NETWORK}" \
             --confirm
 
   - name: clean-airgap-images
