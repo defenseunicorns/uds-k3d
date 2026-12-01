@@ -35,16 +35,6 @@ tasks:
       - task: deploy-airgap-package
       - task: validate # Note: for local usage this pulls zarf init
 
-  - name: build-compaction-image
-    description: Build K3s with the Kine compaction commit-error backport
-    actions:
-      - cmd: bash scripts/build-k3s-compaction-image.sh build "${ARCH}" "${IMAGE_NAME}"
-
-  - name: publish-compaction-image
-    description: Publish the Kine compaction fix for amd64 and arm64
-    actions:
-      - cmd: bash scripts/build-k3s-compaction-image.sh publish "${ARCH}" "${IMAGE_NAME}"
-
   - name: build-image
     description: Build the custom k3s image with glibc support for FIPS CNI compatibility
     actions:
