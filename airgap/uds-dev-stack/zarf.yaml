@@ -36,7 +36,7 @@ components:
       onCreate:
         before:
           # renovate: datasource=docker depName=rancher/local-path-provisioner
-          - cmd: ./zarf tools registry pull --platform linux/"###ZARF_PKG_ARCH###" rancher/local-path-provisioner:v0.0.37 local-path-provisioner.tar
+          - cmd: ./zarf tools registry pull --platform linux/"###ZARF_PKG_ARCH###" rancher/local-path-provisioner:v0.0.38 local-path-provisioner.tar
             description: Pull the local-path-provisioner image
           - cmd: ./zarf tools registry pull --platform linux/"###ZARF_PKG_ARCH###" cgr.dev/chainguard/busybox:latest busybox.tar
             description: Pull the busybox image
@@ -46,7 +46,7 @@ components:
           - cmd: ./zarf tools registry pull --platform linux/"###ZARF_PKG_ARCH###" registry.k8s.io/pause:3.10.2 pause.tar
             description: Pull the pause image
           # renovate: datasource=docker depName=quay.io/nginx/nginx-unprivileged versioning=docker
-          - cmd: ./zarf tools registry pull --platform linux/"###ZARF_PKG_ARCH###" quay.io/nginx/nginx-unprivileged:1.31.10-alpine nginx.tar
+          - cmd: ./zarf tools registry pull --platform linux/"###ZARF_PKG_ARCH###" quay.io/nginx/nginx-unprivileged:1.31.11-alpine nginx.tar
             description: Pull the nginx image
           # renovate: datasource=docker depName=quay.io/metallb/controller
           - cmd: ./zarf tools registry pull --platform linux/"###ZARF_PKG_ARCH###" quay.io/metallb/controller:v0.16.2 metallb-controller.tar
