@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   validate:
-    uses: defenseunicorns/uds-common/.github/workflows/callable-commitlint.yaml@807de6f4efca9f51ee5e8d3e466d5f089c9eaab8 # v1.34.1
+    uses: defenseunicorns/uds-common/.github/workflows/callable-commitlint.yaml@b77917738960da181ff6d843d5cc13a7a5df984d # v1.35.0
